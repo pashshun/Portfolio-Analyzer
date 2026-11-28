@@ -13,7 +13,7 @@ def load_data(filename: str) -> list[dict[str, str]]:
 
     Returns:
         list[dict[str, str]]: List of dictionaries containing asset, date, quantity, price, and action
-    """
+    """  # noqa: E501
 
     file_path = DATA_DIR / filename
 
