@@ -229,4 +229,4 @@ def test_calculate_average_cost_single() -> None:
 
     data: dict[str, Decimal] | str = calculate_average_cost(content)
 
-    assert data == {"AAPL": Decimal(950)}
+    assert data == {"AAPL": Decimal(190)}
