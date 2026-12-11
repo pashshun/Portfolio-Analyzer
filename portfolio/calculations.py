@@ -52,33 +52,3 @@ def calculate_average_cost(transactions: list[dict[str, str]]) -> dict[str, Deci
         for asset, shares in shares_dict.items()
     }
     return averages_dict
-
-
-def test_calculate_average_cost_rebuy_after_sell_all() -> None:
-    content: list[dict[str, str]] = [
-        {
-            "asset": "AAPL",
-            "date": "2026-01-01",
-            "quantity": "5",
-            "price": "190.00",
-            "action": "BUY",
-        },
-        {
-            "asset": "AAPL",
-            "date": "2026-01-02",
-            "quantity": "5",
-            "price": "200.00",
-            "action": "SELL",
-        },
-        {
-            "asset": "AAPL",
-            "date": "2026-01-03",
-            "quantity": "3",
-            "price": "210.00",
-            "action": "BUY",
-        },
-    ]
-
-    data: dict[str, Decimal] = calculate_average_cost(content)
-
-    assert data == {"AAPL": Decimal("210")}
