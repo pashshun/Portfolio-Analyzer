@@ -230,3 +230,136 @@ def test_calculate_average_cost_single() -> None:
     data: dict[str, Decimal] | str = calculate_average_cost(content)
 
     assert data == {"AAPL": Decimal(190)}
+
+
+def test_calculate_average_cost_multiple_buys() -> None:
+    content: list[dict[str, str]] = [
+        {
+            "asset": "AAPL",
+            "date": "2026-01-01",
+            "quantity": "5",
+            "price": "190.00",
+            "action": "BUY",
+        },
+        {
+            "asset": "AAPL",
+            "date": "2026-01-02",
+            "quantity": "5",
+            "price": "210.00",
+            "action": "BUY",
+        },
+    ]
+
+    data: dict[str, Decimal] = calculate_average_cost(content)
+
+    assert data == {"AAPL": Decimal("200")}
+
+
+def test_calculate_average_cost_multiple_assets() -> None:
+    content: list[dict[str, str]] = [
+        {
+            "asset": "AAPL",
+            "date": "2026-01-01",
+            "quantity": "5",
+            "price": "190.00",
+            "action": "BUY",
+        },
+        {
+            "asset": "MSFT",
+            "date": "2026-01-02",
+            "quantity": "2",
+            "price": "400.00",
+            "action": "BUY",
+        },
+    ]
+
+    data: dict[str, Decimal] = calculate_average_cost(content)
+
+    assert data == {
+        "AAPL": Decimal("190"),
+        "MSFT": Decimal("400"),
+    }
+
+
+def test_calculate_average_cost_after_sell() -> None:
+    content: list[dict[str, str]] = [
+        {
+            "asset": "AAPL",
+            "date": "2026-01-01",
+            "quantity": "10",
+            "price": "190.00",
+            "action": "BUY",
+        },
+        {
+            "asset": "AAPL",
+            "date": "2026-01-02",
+            "quantity": "5",
+            "price": "220.00",
+            "action": "SELL",
+        },
+    ]
+
+    data: dict[str, Decimal] = calculate_average_cost(content)
+
+    assert data == {"AAPL": Decimal("190")}
+
+
+def test_calculate_average_cost_multiple_transactions() -> None:
+    content: list[dict[str, str]] = [
+        {
+            "asset": "AAPL",
+            "date": "2026-01-01",
+            "quantity": "10",
+            "price": "100.00",
+            "action": "BUY",
+        },
+        {
+            "asset": "AAPL",
+            "date": "2026-01-02",
+            "quantity": "5",
+            "price": "150.00",
+            "action": "BUY",
+        },
+        {
+            "asset": "AAPL",
+            "date": "2026-01-03",
+            "quantity": "5",
+            "price": "120.00",
+            "action": "SELL",
+        },
+    ]
+
+    data = calculate_average_cost(content)
+
+    assert data["AAPL"].quantize(Decimal("0.01")) == Decimal("116.67")
+
+
+def test_calculate_average_cost_empty() -> None:
+    content: list[dict[str, str]] = []
+
+    data: dict[str, Decimal] = calculate_average_cost(content)
+
+    assert not data
+
+
+def test_calculate_average_cost_sell_all() -> None:
+    content: list[dict[str, str]] = [
+        {
+            "asset": "AAPL",
+            "date": "2026-01-01",
+            "quantity": "5",
+            "price": "190.00",
+            "action": "BUY",
+        },
+        {
+            "asset": "AAPL",
+            "date": "2026-01-02",
+            "quantity": "5",
+            "price": "200.00",
+            "action": "SELL",
+        },
+    ]
+
+    data: dict[str, Decimal] = calculate_average_cost(content)
+
+    assert not data
