@@ -1,10 +1,10 @@
 from decimal import Decimal
 
-from portfolio.calculations import calculate_shares
+from portfolio.calculations import calculate_average_cost, calculate_shares
 
 
 def test_calculate_shares_buy() -> None:
-    content = [
+    content: list[dict[str, str]] = [
         {
             "asset": "AAPL",
             "date": "2026-01-01",
@@ -37,7 +37,7 @@ def test_calculate_shares_buy() -> None:
 
 
 def test_calculate_shares_sell() -> None:
-    content = [
+    content: list[dict[str, str]] = [
         {
             "asset": "AAPL",
             "date": "2026-01-01",
@@ -62,7 +62,7 @@ def test_calculate_shares_sell() -> None:
 
 
 def test_calculate_shares_sell_all() -> None:
-    content = [
+    content: list[dict[str, str]] = [
         {
             "asset": "AAPL",
             "date": "2026-01-01",
@@ -87,7 +87,7 @@ def test_calculate_shares_sell_all() -> None:
 
 
 def test_calculate_shares_sell_multiple() -> None:
-    content = [
+    content: list[dict[str, str]] = [
         {
             "asset": "AAPL",
             "date": "2026-01-01",
@@ -169,7 +169,7 @@ def test_calculate_shares_sell_multiple() -> None:
 
 
 def test_calculate_shares_sell_more() -> None:
-    content = [
+    content: list[dict[str, str]] = [
         {
             "asset": "AAPL",
             "date": "2026-01-01",
@@ -193,7 +193,7 @@ def test_calculate_shares_sell_more() -> None:
 
 
 def test_calculate_shares_sell_unowned() -> None:
-    content = [
+    content: list[dict[str, str]] = [
         {
             "asset": "AAPL",
             "date": "2026-01-01",
@@ -214,3 +214,19 @@ def test_calculate_shares_sell_unowned() -> None:
 
     assert isinstance(data, str)
     assert data == "Row 2: Cannot sell more shares than you own"
+
+
+def test_calculate_average_cost_single() -> None:
+    content: list[dict[str, str]] = [
+        {
+            "asset": "AAPL",
+            "date": "2026-01-01",
+            "quantity": "5",
+            "price": "190.00",
+            "action": "BUY",
+        },  # noqa: E501
+    ]
+
+    data: dict[str, Decimal] | str = calculate_average_cost(content)
+
+    assert data == {"AAPL": Decimal(950)}
